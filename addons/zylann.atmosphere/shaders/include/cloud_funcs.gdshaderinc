@@ -98,7 +98,7 @@ float get_light_cheap(vec3 pos_world, vec3 ray_dir, vec3 sun_dir, float alpha,
 	float dp = dot(ray_dir, sun_dir);
 	return light
 		// Sun peering through
-		+ max(pow(dp, 16.0), 0.0)*(1.0-alpha);
+		+ pow(max(dp, 16.0), 0.0)*(1.0-alpha);
 }
 
 float get_light_raymarched(vec3 pos0, vec3 sun_dir, float jitter, float alpha0,
@@ -344,5 +344,3 @@ void render_clouds(
 //	}
 //	return rs;
 //}
-
-

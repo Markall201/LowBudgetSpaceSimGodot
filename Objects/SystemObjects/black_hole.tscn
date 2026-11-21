@@ -13,7 +13,6 @@ material = ExtResource("2_5opk4")
 [node name="BlackHole" type="Node3D" unique_id=459382873]
 transform = Transform3D(300, 0, 0, 0, 300, 0, 0, 0, 300, 0, 0, 0)
 script = ExtResource("1_t7tne")
-radius = 300.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=377583422]
 
@@ -40,10 +39,11 @@ omni_attenuation = 0.0
 omni_shadow_mode = 0
 
 [node name="PlanetAthmosphere" parent="." unique_id=163855059 instance=ExtResource("3_5opk4")]
-planet_radius = 300.0
+planet_radius = 100.0
 atmosphere_height = 500.0
 custom_shader = ExtResource("4_d24ci")
-shader_params/u_atmosphere_modulate = Color(0, 0, 0, 1)
+force_fullscreen = true
+shader_params/u_density = 0.5
 shader_params/u_cloud_density_scale = 50.0
 shader_params/u_cloud_bottom = 0.2
 shader_params/u_cloud_top = 0.5

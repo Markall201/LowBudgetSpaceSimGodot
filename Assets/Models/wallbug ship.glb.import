@@ -16,6 +16,8 @@ dest_files=["res://.godot/imported/wallbug ship.glb-0b03e7be881fac782c0a17e03d16
 nodes/root_type="MeshInstance3D"
 nodes/root_name=""
 nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
 nodes/import_as_skeleton_bones=false
@@ -94,3 +96,4 @@ _subresources={
 }
 gltf/naming_version=1
 gltf/embedded_image_handling=1
+gltf/texture_map_mode=0
