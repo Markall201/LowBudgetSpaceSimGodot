@@ -10,9 +10,10 @@
 [sub_resource type="SphereMesh" id="SphereMesh_gmgkl"]
 material = ExtResource("2_5opk4")
 
-[node name="BlackHole" type="Node3D" unique_id=459382873]
-transform = Transform3D(300, 0, 0, 0, 300, 0, 0, 0, 300, 0, 0, 0)
+[node name="BlackHole" type="Node3D" unique_id=459382873 node_paths=PackedStringArray("star_atmosphere")]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
 script = ExtResource("1_t7tne")
+star_atmosphere = NodePath("PlanetAthmosphere")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=377583422]
 
@@ -22,11 +23,9 @@ shape = SubResource("SphereShape3D_f0xqt")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=1133247969]
 material_override = ExtResource("2_5opk4")
 mesh = SubResource("SphereMesh_gmgkl")
-skeleton = NodePath("../../..")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=879174131]
 process_mode = 4
-visible = false
 light_volumetric_fog_energy = 50.0
 light_size = 1.0
 shadow_enabled = true
@@ -39,14 +38,13 @@ omni_attenuation = 0.0
 omni_shadow_mode = 0
 
 [node name="PlanetAthmosphere" parent="." unique_id=163855059 instance=ExtResource("3_5opk4")]
-planet_radius = 100.0
-atmosphere_height = 500.0
+atmosphere_height = 100.0
 custom_shader = ExtResource("4_d24ci")
 force_fullscreen = true
 shader_params/u_density = 0.5
-shader_params/u_cloud_density_scale = 50.0
-shader_params/u_cloud_bottom = 0.2
-shader_params/u_cloud_top = 0.5
+shader_params/u_cloud_density_scale = 0.0
+shader_params/u_cloud_bottom = 1.0
+shader_params/u_cloud_top = 1.0
 shader_params/u_cloud_blend = 0.5
 shader_params/u_cloud_shape_texture = null
 shader_params/u_cloud_shape_invert = 0.0
