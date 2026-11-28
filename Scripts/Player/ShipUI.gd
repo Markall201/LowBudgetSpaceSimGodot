@@ -1,5 +1,5 @@
 extends Control
-@onready var player_ship = $".."
+@onready var player_ship = $"../.."
 @onready var progress_bar_throttle = $ProgressBarThrottle
 @onready var progress_bar_boost = $ProgressBarBoost
 @onready var label_speed = $Container/Label_speed

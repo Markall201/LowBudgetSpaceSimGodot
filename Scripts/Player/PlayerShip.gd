@@ -55,7 +55,11 @@ var mouse_control_toggle: bool = true
 
 
 @onready var weapons_system: WeaponsSystem = $WeaponsSystem
-@onready var ship_ui = $"Ship UI"
+@onready var ship_ui = $"CanvasLayer/Ship UI"
+
+@onready var mouse_control_system: MouseControlSystem = $"CanvasLayer/Ship UI/MouseControlSystem"
+
+
 @export var is_landing_gear_deployed: bool = true
 
 # when switching ships, inherit the new ship's stats
@@ -179,38 +183,52 @@ func handle_throttle(delta):
 				
 var mouse_input:Vector2 = Vector2.ZERO
 				
+				
+				
+
+func handle_mouse_input():
+	mouse_input = mouse_control_system.mouse_input
+	roll1D = -mouse_input.x
+	# only pitch ship up and down
+	pitch1D = -mouse_input.y
+
+				
 func _input(event):
+	# switched to new mouse mode so this isn't necessary
 	# reset values
-	mouse_input = Vector2.ZERO
-	roll1D = 0.0
-	pitch1D = 0.0
+	# mouse input is handled by the MouseControlSystem and read in handle_mouse_input()
+	#mouse_input = Vector2.ZERO
+	#roll1D = 0.0
+	#pitch1D = 0.0
 	yaw1D = 0.0
 	
 	# added condition for mouse control toggle
 	if event is InputEventMouseMotion && mouse_control_toggle && is_controllable:
-		
-		var viewport_transform: Transform2D = get_tree().root.get_final_transform()
+		pass
+		#var viewport_transform: Transform2D = get_tree().root.get_final_transform()
 		# get relative mouse input
-		mouse_input += event.xformed_by(viewport_transform).relative * Vector2(mouse_sensitivity_x, mouse_sensitivity_y)
+		#mouse_input += event.xformed_by(viewport_transform).relative * Vector2(mouse_sensitivity_x, mouse_sensitivity_y)
 		
 		# rotate the player on the 3D y-axis by mouse x-axis movement (i.e. left and right mouse movement rotates the player left and right)
 		# we also need it inverted (hence the -)
-		mouse_input.x = clamp(mouse_input.x, -1.0, 1.0)
-		roll1D = -mouse_input.x
+		#mouse_input.x = clamp(mouse_input.x, -1.0, 1.0)
+		#roll1D = -mouse_input.x
 		# only rotate head up and down
-		mouse_input.y = clamp(mouse_input.y, -1.0, 1.0)
-		pitch1D = -mouse_input.y
+		#mouse_input.y = clamp(mouse_input.y, -1.0, 1.0)
+		#pitch1D = -mouse_input.y
 		# clamp the head pitch so you can't look 360
 		
 		#print("mouse_input:" + str(mouse_input) + "\nX: " + str(roll1D) + "\nY: " + str(pitch1D))
 		
+	# Apart from Yaw, this is being superceded by the controller support from MouseControlSystem
+	# I've tested it and apart from the visible reticle I think it feels the same
 	# controller support too
-	elif (event != null && is_controllable):
-		if (Input.is_action_pressed("Pitch Up")):
-			pitch1D = -Input.get_action_strength("Pitch Up")
+	if (event != null && is_controllable):
+		#if (Input.is_action_pressed("Pitch Up")):
+		#	pitch1D = -Input.get_action_strength("Pitch Up")
 		
-		if (Input.is_action_pressed("Pitch Down")):
-			pitch1D = Input.get_action_strength("Pitch Down")
+		#if (Input.is_action_pressed("Pitch Down")):
+		#	pitch1D = Input.get_action_strength("Pitch Down")
 			
 		if (Input.is_action_pressed("Yaw Left")):
 			yaw1D = Input.get_action_strength("Yaw Left")
@@ -218,11 +236,11 @@ func _input(event):
 		if (Input.is_action_pressed("Yaw Right")):
 			yaw1D = -Input.get_action_strength("Yaw Right")
 			
-		if (Input.is_action_pressed("Roll Left")):
-			roll1D = Input.get_action_strength("Roll Left")
+		#if (Input.is_action_pressed("Roll Left")):
+		#	roll1D = Input.get_action_strength("Roll Left")
 		
-		if (Input.is_action_pressed("Roll Right")):
-			roll1D = -Input.get_action_strength("Roll Right")
+		#if (Input.is_action_pressed("Roll Right")):
+		#	roll1D = -Input.get_action_strength("Roll Right")
 
 	elif (event != null):
 		# if deactivated, use Translate Up to fire up engines
@@ -297,24 +315,11 @@ func handle_movement():
 	else:
 		glide_ship_x()
 
-func handle_mouse_control():
-	if (is_controllable):
-		# toggle mouse control
-		if (Input.is_action_just_pressed("Mouse Lock Toggle")):
-			mouse_control_toggle = !mouse_control_toggle
-			#print(mouse_control_toggle)
-	
-		if (mouse_control_toggle):
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-		else:
-			Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
-	else:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED)
+
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	ship_model = find_ship_model()
 
 	#var starbird: PackedScene = load("res://Objects/Ships/Orthani Fighter.tscn")
@@ -326,8 +331,8 @@ func _physics_process(delta):
 	handle_boosting(delta)
 	handle_throttle(delta)
 	handle_movement()
-	handle_mouse_control()
-	
+	# handle_mouse_control()
+	handle_mouse_input()
 	
 func glide_ship_x():
 		# otherwise glide

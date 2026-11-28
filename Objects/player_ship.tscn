@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://bsmgrk1n7puro" path="res://Scripts/Player/ShipUI.gd" id="3_nqco7"]
 [ext_resource type="Script" uid="uid://bfw18kpm47wak" path="res://Scripts/Player/WeaponsSystem.gd" id="4_noyhe"]
 [ext_resource type="Texture2D" uid="uid://b38quwsr7tqfw" path="res://Assets/UI/bar-of-fun-border.png" id="5_6ccp3"]
+[ext_resource type="Texture2D" uid="uid://bileggha217nc" path="res://Assets/UI/target.png" id="5_bcot5"]
+[ext_resource type="Script" uid="uid://usowds2j0o8q" path="res://Scripts/Player/MouseControlSystem.gd" id="7_mpt4q"]
 [ext_resource type="Script" uid="uid://vpeo8iqj0vwr" path="res://Scripts/Player/ShipCameraController.gd" id="9_5mroa"]
 [ext_resource type="Script" uid="uid://dfpt5tjworki" path="res://Scripts/Player/ShipHyperdriveSystem.gd" id="10_xqmbi"]
 
@@ -58,32 +60,47 @@ mesh = SubResource("QuadMesh_noyhe")
 [node name="PlayerData" type="Node3D" parent="." unique_id=1038798416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08036, 0, 0)
 
-[node name="Ship UI" type="Control" parent="." unique_id=27198598]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1083352158]
+follow_viewport_enabled = true
+
+[node name="Ship UI" type="Control" parent="CanvasLayer" unique_id=27198598]
+custom_maximum_size = Vector2(1, 1)
 layout_mode = 3
-anchor_right = 0.134
-anchor_bottom = 0.308
-offset_left = 186.0
-offset_top = 475.0
-offset_right = 71.632
-offset_bottom = 315.416
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("3_nqco7")
-metadata/_edit_use_anchors_ = true
 
-[node name="Container" type="Container" parent="Ship UI" unique_id=1415028236]
-layout_mode = 0
-offset_right = 1150.0
-offset_bottom = 720.0
+[node name="Container" type="Container" parent="CanvasLayer/Ship UI" unique_id=1415028236]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -575.0
+offset_top = -360.0
+offset_right = 575.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label_speed" type="Label" parent="Ship UI/Container" unique_id=1266719486]
+[node name="Label_speed" type="Label" parent="CanvasLayer/Ship UI/Container" unique_id=1266719486]
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(320, 500)
 text = "TEST"
 
-[node name="ProgressBarThrottle" type="TextureProgressBar" parent="Ship UI" unique_id=660113045]
+[node name="ProgressBarThrottle" type="TextureProgressBar" parent="CanvasLayer/Ship UI" unique_id=660113045]
 layout_mode = 0
-offset_left = 70.0
-offset_top = -87.0
-offset_right = 190.0
-offset_bottom = 33.0
+offset_left = -314.0
+offset_top = 35.0
+offset_right = -194.0
+offset_bottom = 155.0
 scale = Vector2(0.4, 2)
 min_value = -100.0
 max_value = 130.0
@@ -98,12 +115,16 @@ texture_progress = ExtResource("3_mqikq")
 tint_under = Color(0.226707, 0.226707, 0.226707, 1)
 tint_progress = Color(0.870157, 0.880216, 0.870427, 1)
 
-[node name="ProgressBarBoost" type="TextureProgressBar" parent="Ship UI" unique_id=1951463496]
-layout_mode = 0
-offset_left = -166.0
-offset_top = -370.0
-offset_right = -46.0
-offset_bottom = -250.0
+[node name="ProgressBarBoost" type="TextureProgressBar" parent="CanvasLayer/Ship UI" unique_id=1951463496]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -250.0
+offset_right = -400.0
+offset_bottom = -130.0
+grow_vertical = 2
 scale = Vector2(2, 0.4)
 max_value = 5.0
 step = 0.01
@@ -117,6 +138,24 @@ texture_over = ExtResource("5_6ccp3")
 texture_progress = ExtResource("3_mqikq")
 tint_under = Color(0.226707, 0.226707, 0.226707, 1)
 tint_progress = Color(0.9490196, 0.65882355, 0.17254902, 1)
+
+[node name="MouseControlSystem" type="Container" parent="CanvasLayer/Ship UI" unique_id=81675736]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+script = ExtResource("7_mpt4q")
+
+[node name="CentreReticle" type="Sprite2D" parent="CanvasLayer/Ship UI/MouseControlSystem" unique_id=2029406504]
+texture = ExtResource("5_bcot5")
+
+[node name="MousePointer" type="Sprite2D" parent="CanvasLayer/Ship UI" unique_id=1407975061]
+texture = ExtResource("5_bcot5")
 
 [node name="CameraController" type="Node3D" parent="." unique_id=63628779]
 script = ExtResource("9_5mroa")
