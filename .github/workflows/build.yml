@@ -1,5 +1,5 @@
 name: "godot-ci export"
-on: push
+on: [push, workflow_dispatch]
 
 # NOTE: If your `project.godot` is at the repository root, set `PROJECT_PATH` below to ".".
 
@@ -94,12 +94,12 @@ jobs:
       - name: Download Linux artifacts
         uses: actions/download-artifact@v7
         with:
-          name: build/linux
+          name: build/linux.zip
 
       - name: Download Windows artifacts
         uses: actions/download-artifact@v7
         with:
-          name: build/windows
+          name: build/windows.zip
 
       - name: Create Release
         id: create_release
