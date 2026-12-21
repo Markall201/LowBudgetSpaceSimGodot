@@ -92,12 +92,14 @@ jobs:
         run: echo "BRANCH_NAME=$(echo ${GITHUB_REF#refs/heads/})" >> $GITHUB_ENV
 
       - name: Download Linux artifacts
+        id: download_artifacts_linux
         uses: actions/download-artifact@v7
         with:
           name: linux
 
 
       - name: Download Windows artifacts
+        id: download_artifacts_windows
         uses: actions/download-artifact@v7
         with:
           name: windows
@@ -123,7 +125,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: linux.zip
+          asset_path: ${{steps.download_artifacts_linux.download-path}}
           asset_name: LowBudgetSpaceSim_Linux.zip
           asset_content_type: application/zip
 
@@ -134,7 +136,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: windows.zip
+          asset_path: ${{steps.download_artifacts_windows.download-path}}
           asset_name: LowBudgetSpaceSim_Windows.zip
           asset_content_type: application/zip
 
