@@ -31,11 +31,15 @@ jobs:
           EXPORT_DIR="$(readlink -f build)"
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "windows" "$EXPORT_DIR/windows/$EXPORT_NAME.exe"
+
+      - name: Zip Windows artifacts
+        run: zip -r windows.zip build/windows
+
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
           name: windows
-          path: build/windows
+          path: build/windows.zip
 
   export-linux:
     name: Linux Export
@@ -57,11 +61,13 @@ jobs:
           EXPORT_DIR="$(readlink -f build)"
           cd $PROJECT_PATH
           godot --headless --verbose --export-release "linux" "$EXPORT_DIR/linux/$EXPORT_NAME.x86_64"
+      - name: Zip Linux artifacts
+        run: zip -r linux.zip build/linux
       - name: Upload Artifact
         uses: actions/upload-artifact@v7
         with:
           name: linux
-          path: build/linux
+          path: build/linux.zip
 
 # release pipeline: https://github.com/D4M13N-D3V/godot_template
 
