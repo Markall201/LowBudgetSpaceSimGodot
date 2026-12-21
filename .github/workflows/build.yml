@@ -94,12 +94,12 @@ jobs:
       - name: Download Linux artifacts
         uses: actions/download-artifact@v7
         with:
-          name: build/linux/$EXPORT_NAME.x86_64
+          name: build/linux/linux.zip
 
       - name: Download Windows artifacts
         uses: actions/download-artifact@v7
         with:
-          name: build/windows/$EXPORT_NAME.exe
+          name: build/windows/windows.zip
 
       - name: Create Release
         id: create_release
