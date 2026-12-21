@@ -1,0 +1,3 @@
+# the build folder itself is used in GitHub actions, but we don't want any build files to be committed'
+*
+!.gitignore

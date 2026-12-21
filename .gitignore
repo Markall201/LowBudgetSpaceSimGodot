@@ -11,6 +11,3 @@ export_credentials.cfg
 
 # Imported translations (automatically generated from CSV files)
 *.translation
-
-# ignore build folder
-build/
