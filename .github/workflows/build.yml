@@ -125,7 +125,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ${{steps.download_artifacts_linux.download-path}}
+          asset_path: linux.zip
           asset_name: LowBudgetSpaceSim_Linux.zip
           asset_content_type: application/zip
 
@@ -136,7 +136,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ${{steps.download_artifacts_windows.download-path}}
+          asset_path: windows.zip
           asset_name: LowBudgetSpaceSim_Windows.zip
           asset_content_type: application/zip
 
