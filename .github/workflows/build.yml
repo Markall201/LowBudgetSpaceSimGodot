@@ -119,7 +119,7 @@ jobs:
           prerelease: false
 
       - name: test
-      - run: ls
+        run: ls
 
       - name: Upload Linux Release Asset
         id: upload-linux-release-asset
