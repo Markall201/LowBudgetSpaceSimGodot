@@ -35,7 +35,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: windows
-          path: windows
+          path: build/windows
 
   export-linux:
     name: Linux Export
@@ -61,7 +61,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: linux
-          path: linux
+          path: build/linux
 
 # release pipeline: https://github.com/D4M13N-D3V/godot_template
 
