@@ -488,9 +488,9 @@ normal = Vector3(0, 1, 0)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshUp_col2" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshUp" unique_id=509191414]
+[node name="MeshUp_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshUp" unique_id=1682656285]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshUp/MeshUp_col2" unique_id=1838852486]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshUp/MeshUp_col" unique_id=653872665]
 shape = SubResource("ConcavePolygonShape3D_shmb1")
 
 [node name="MeshDown" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=8358735]
@@ -502,9 +502,9 @@ normal = Vector3(0, -1, 0)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshDown_col2" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshDown" unique_id=1310944757]
+[node name="MeshDown_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshDown" unique_id=272411892]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshDown/MeshDown_col2" unique_id=1273090916]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshDown/MeshDown_col" unique_id=1242227538]
 shape = SubResource("ConcavePolygonShape3D_a6r38")
 
 [node name="MeshLeft" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=1189701838]
@@ -516,9 +516,9 @@ normal = Vector3(-1, 0, 0)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshLeft_col2" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshLeft" unique_id=1183249559]
+[node name="MeshLeft_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshLeft" unique_id=685234074]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshLeft/MeshLeft_col2" unique_id=2029452491]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshLeft/MeshLeft_col" unique_id=834274249]
 shape = SubResource("ConcavePolygonShape3D_hh738")
 
 [node name="MeshRight" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=1008520788]
@@ -530,9 +530,9 @@ normal = Vector3(1, 0, 0)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshRight_col2" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshRight" unique_id=1846357525]
+[node name="MeshRight_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshRight" unique_id=418445248]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshRight/MeshRight_col2" unique_id=992289032]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshRight/MeshRight_col" unique_id=2042672140]
 shape = SubResource("ConcavePolygonShape3D_srpgo")
 
 [node name="MeshFront" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=698393376]
@@ -544,9 +544,9 @@ normal = Vector3(0, 0, -1)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshFront_col2" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshFront" unique_id=1067108643]
+[node name="MeshFront_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshFront" unique_id=1334276454]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshFront/MeshFront_col2" unique_id=1090793318]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshFront/MeshFront_col" unique_id=549147768]
 shape = SubResource("ConcavePolygonShape3D_e0qte")
 
 [node name="MeshBack" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=1538780625]
@@ -558,9 +558,9 @@ normal = Vector3(0, 0, 1)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshBack_col2" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshBack" unique_id=9788044]
+[node name="MeshBack_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshBack" unique_id=1344229490]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshBack/MeshBack_col2" unique_id=188402864]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshBack/MeshBack_col" unique_id=1731238635]
 shape = SubResource("ConcavePolygonShape3D_k0yp1")
 
 [node name="SelectableObject" type="Node3D" parent="StarSystem/Planet2/Planet" unique_id=350471106]
