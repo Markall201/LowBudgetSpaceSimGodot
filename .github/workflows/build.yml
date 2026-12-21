@@ -66,7 +66,7 @@ jobs:
 # release pipeline: https://github.com/D4M13N-D3V/godot_template
 
   release:
-    needs: [linux, windows]
+    needs: [export-windows, export-windows]
     runs-on: ubuntu-latest
     permissions:
       contents: write
