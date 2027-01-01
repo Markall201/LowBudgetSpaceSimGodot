@@ -11,6 +11,8 @@ size = Vector3(13, 3.5, 12)
 shape = SubResource("BoxShape3D_jlodw")
 script = ExtResource("1_jlodw")
 ship_model_name = "Orthani Fighter"
+base_hull = 500
+base_shielding = 250
 value = 25000
 
 [node name="HardpointL" type="Node3D" parent="." unique_id=952017701]

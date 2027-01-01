@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://rsu0wws1s61y"]
+
+[ext_resource type="Script" uid="uid://d4ht4wxiwhuhs" path="res://Scripts/Player/ShipModel.gd" id="1_o2iej"]
+[ext_resource type="PackedScene" uid="uid://bm7n7x148ha2b" path="res://Assets/Models/pirate-fighter.glb" id="2_o2iej"]
+[ext_resource type="Script" uid="uid://cqpfenoeteecp" path="res://Scripts/Player/Hardpoint.gd" id="3_0x4s4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o2iej"]
+size = Vector3(20, 4, 12)
+
+[node name="Pirate Fighter" type="CollisionShape3D" unique_id=1524356317]
+shape = SubResource("BoxShape3D_o2iej")
+script = ExtResource("1_o2iej")
+ship_model_name = "Pirate Fighter"
+forward_thrust = 230.0
+yaw_torque = 40.0
+pitch_torque = 60.0
+roll_torque = 100.0
+base_hull = 400
+base_shielding = 250
+
+[node name="pirate-fighter" parent="." unique_id=537914139 instance=ExtResource("2_o2iej")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="HardpointL" type="Node3D" parent="." unique_id=952017701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, -0.35, -2.4)
+script = ExtResource("3_0x4s4")
+
+[node name="HardpointR" type="Node3D" parent="." unique_id=1628773673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, -0.35, -2.4)
+script = ExtResource("3_0x4s4")

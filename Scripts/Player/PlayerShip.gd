@@ -88,7 +88,7 @@ var ship_model: ShipModel:
 		ship_model = val
 		# point weapon system to new ship model
 		weapons_system.player_ship_model =  val
-		set_base_stats_from_ship_model(ship_model)		
+		set_base_stats_from_ship_model(ship_model)
 
 
 # search the child objects for a ShipModel and return it if found
@@ -322,8 +322,8 @@ func handle_movement():
 func _ready():
 	ship_model = find_ship_model()
 
-	#var starbird: PackedScene = load("res://Objects/Ships/Orthani Fighter.tscn")
-	#replace_ship_model_from_packed_scene(starbird)
+	var starbird: PackedScene = load("res://Objects/Ships/pirate-fighter.tscn")
+	replace_ship_model_from_packed_scene(starbird)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

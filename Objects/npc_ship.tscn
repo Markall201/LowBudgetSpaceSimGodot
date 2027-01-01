@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cyy0f6fdwkil2"]
+
+[ext_resource type="Script" uid="uid://kf830i0c31d2" path="res://Scripts/NPC/NPCShip.gd" id="1_cyqak"]
+[ext_resource type="PackedScene" uid="uid://rsu0wws1s61y" path="res://Objects/Ships/pirate-fighter.tscn" id="2_cyqak"]
+[ext_resource type="Script" uid="uid://dfpt5tjworki" path="res://Scripts/Player/ShipHyperdriveSystem.gd" id="10_1tcm7"]
+[ext_resource type="Script" uid="uid://bfw18kpm47wak" path="res://Scripts/Player/WeaponsSystem.gd" id="11_6bc04"]
+
+[node name="NPCShip" type="RigidBody3D" unique_id=2091884607]
+mass = 10.0
+gravity_scale = 0.0
+linear_damp = 0.5
+angular_damp = 0.5
+script = ExtResource("1_cyqak")
+roll_torque = 25.0
+current_boost_amount = 5.0
+mouse_sensitivity_x = 0.05
+mouse_sensitivity_y = 0.05
+base_hull = 400
+base_shielding = 300
+
+[node name="Pirate Fighter" parent="." unique_id=1524356317 instance=ExtResource("2_cyqak")]
+
+[node name="NPCData" type="Node3D" parent="." unique_id=1038798416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08036, 0, 0)
+
+[node name="Hyperdrive" type="Node3D" parent="." unique_id=664349613]
+script = ExtResource("10_1tcm7")
+
+[node name="WeaponsSystem" type="Node3D" parent="." unique_id=1983684041]
+script = ExtResource("11_6bc04")
