@@ -10,8 +10,9 @@ class_name StationGUI
 # various station screens are children of the StationMainScreens object
 @onready var station_primary_screens: Control = $StationPrimaryScreensContainer
 
+@export var station: Station
 
-const SHIPYARD = preload("res://Objects/UI/Shipyard.tscn")
+const SHIPYARDGUI = preload("res://Objects/UI/ShipyardGUI.tscn")
 
 
 func _ready():
@@ -39,7 +40,9 @@ func ClearMainScreens():
 		screen.queue_free()
 	
 func show_shipyard():
-	station_primary_screens.add_child(SHIPYARD.instantiate())
+	var shipyard_gui = SHIPYARDGUI.instantiate()
+	shipyard_gui.station = station
+	station_primary_screens.add_child(shipyard_gui)
 	
 func hide_shipyard():
 	pass

@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://dqpjojp8k1ghw" path="res://Scripts/Procedural Planet Generation/PlanetNoise.gd" id="4_uqdfs"]
 [ext_resource type="Script" uid="uid://bi8oy8he1sf8t" path="res://Scripts/Procedural Planet Generation/PlanetData.gd" id="5_edwk4"]
 [ext_resource type="PackedScene" uid="uid://c1ukmdoquihnf" path="res://Objects/player_ship.tscn" id="5_k5gf6"]
-[ext_resource type="PackedScene" uid="uid://b0kact46d6k7v" path="res://Objects/station.tscn" id="7_3pfx5"]
 [ext_resource type="PackedScene" uid="uid://b0t3f04d7go35" path="res://Assets/Models/basic station.glb" id="8_akawr"]
 [ext_resource type="PackedScene" uid="uid://do207dq50eghy" path="res://Assets/Models/space brigade starbird 2.glb" id="9_2bue7"]
 [ext_resource type="Script" uid="uid://vxvuo02egeai" path="res://Scripts/Procedural Planet Generation/Planet.gd" id="9_dvrbo"]
@@ -26,6 +25,8 @@
 [ext_resource type="PackedScene" uid="uid://ceeplx14cj6xg" path="res://Objects/SystemObjects/star.tscn" id="16_xum18"]
 [ext_resource type="Shader" uid="uid://d14jkv45q0fhf" path="res://addons/zylann.atmosphere/shaders/planet_atmosphere_clouds.gdshader" id="17_1wsik"]
 [ext_resource type="Script" uid="uid://d1la6cme4kkds" path="res://addons/zylann.atmosphere/noise_cubemap.gd" id="18_na23b"]
+[ext_resource type="PackedScene" uid="uid://ccf7m7iq67el4" path="res://Objects/SystemObjects/space-brigade-stardock.tscn" id="26_na23b"]
+[ext_resource type="PackedScene" uid="uid://bjysoksvm2ra2" path="res://Objects/SystemObjects/space_brigade_basic_station.tscn" id="27_u1vnu"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_smvli"]
 panorama = ExtResource("1_13pva")
@@ -488,9 +489,9 @@ normal = Vector3(0, 1, 0)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshUp_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshUp" unique_id=1682656285]
+[node name="MeshUp_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshUp" unique_id=1076947832]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshUp/MeshUp_col" unique_id=653872665]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshUp/MeshUp_col" unique_id=1606352843]
 shape = SubResource("ConcavePolygonShape3D_shmb1")
 
 [node name="MeshDown" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=8358735]
@@ -502,9 +503,9 @@ normal = Vector3(0, -1, 0)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshDown_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshDown" unique_id=272411892]
+[node name="MeshDown_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshDown" unique_id=146275661]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshDown/MeshDown_col" unique_id=1242227538]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshDown/MeshDown_col" unique_id=1428785047]
 shape = SubResource("ConcavePolygonShape3D_a6r38")
 
 [node name="MeshLeft" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=1189701838]
@@ -516,9 +517,9 @@ normal = Vector3(-1, 0, 0)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshLeft_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshLeft" unique_id=685234074]
+[node name="MeshLeft_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshLeft" unique_id=1225445864]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshLeft/MeshLeft_col" unique_id=834274249]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshLeft/MeshLeft_col" unique_id=1206940030]
 shape = SubResource("ConcavePolygonShape3D_hh738")
 
 [node name="MeshRight" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=1008520788]
@@ -530,9 +531,9 @@ normal = Vector3(1, 0, 0)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshRight_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshRight" unique_id=418445248]
+[node name="MeshRight_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshRight" unique_id=1365543186]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshRight/MeshRight_col" unique_id=2042672140]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshRight/MeshRight_col" unique_id=687676512]
 shape = SubResource("ConcavePolygonShape3D_srpgo")
 
 [node name="MeshFront" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=698393376]
@@ -544,9 +545,9 @@ normal = Vector3(0, 0, -1)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshFront_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshFront" unique_id=1334276454]
+[node name="MeshFront_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshFront" unique_id=1707880748]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshFront/MeshFront_col" unique_id=549147768]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshFront/MeshFront_col" unique_id=848025256]
 shape = SubResource("ConcavePolygonShape3D_e0qte")
 
 [node name="MeshBack" type="MeshInstance3D" parent="StarSystem/Planet2/Planet" unique_id=1538780625]
@@ -558,9 +559,9 @@ normal = Vector3(0, 0, 1)
 resolution = 7
 planet_data = SubResource("Resource_xrtdi")
 
-[node name="MeshBack_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshBack" unique_id=1344229490]
+[node name="MeshBack_col" type="StaticBody3D" parent="StarSystem/Planet2/Planet/MeshBack" unique_id=83409067]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshBack/MeshBack_col" unique_id=1731238635]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StarSystem/Planet2/Planet/MeshBack/MeshBack_col" unique_id=2080292955]
 shape = SubResource("ConcavePolygonShape3D_k0yp1")
 
 [node name="SelectableObject" type="Node3D" parent="StarSystem/Planet2/Planet" unique_id=350471106]
@@ -590,9 +591,6 @@ shader_params/u_cloud_shape_factor = 0.0
 shader_params/u_cloud_shape_scale = 1.0
 shader_params/u_cloud_coverage_cubemap = SubResource("Cubemap_vghtw")
 
-[node name="Station" parent="StarSystem" unique_id=508279563 instance=ExtResource("7_3pfx5")]
-transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -279.29688, -9.086609, 715.5246)
-
 [node name="basic station" parent="StarSystem" unique_id=1064089019 instance=ExtResource("8_akawr")]
 transform = Transform3D(0.9777066, -0.009653643, 0.20975369, 0.015704453, 0.9995067, -0.027200699, -0.2093876, 0.029888362, 0.97737586, 446.00067, -85.1257, 560.8224)
 
@@ -620,5 +618,11 @@ material = SubResource("FogMaterial_wa3b3")
 
 [node name="Star" parent="StarSystem" unique_id=1737203773 instance=ExtResource("16_xum18")]
 transform = Transform3D(300, 0, 0, 0, 300, 0, 0, 0, 300, 2080.7256, -2105.0122, 2910.0225)
+
+[node name="Station" parent="StarSystem" unique_id=2018207220 instance=ExtResource("26_na23b")]
+transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -279.29688, -9.086609, 715.5246)
+
+[node name="space-brigade-basic-station" parent="StarSystem" unique_id=1224184314 instance=ExtResource("27_u1vnu")]
+transform = Transform3D(0.97770655, -0.009653666, 0.20975366, 0.015704453, 0.9995067, -0.027200693, -0.2093876, 0.029888365, 0.9773758, 446.00067, -85.1257, 560.8224)
 
 [editable path="StarSystem/Planet2"]

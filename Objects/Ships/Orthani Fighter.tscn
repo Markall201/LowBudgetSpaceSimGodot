@@ -10,6 +10,8 @@ size = Vector3(13, 3.5, 12)
 [node name="Orthani Fighter" type="CollisionShape3D" unique_id=920745549]
 shape = SubResource("BoxShape3D_jlodw")
 script = ExtResource("1_jlodw")
+ship_model_name = "Orthani Fighter"
+value = 25000
 
 [node name="HardpointL" type="Node3D" parent="." unique_id=952017701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, -0.8, 0.1)

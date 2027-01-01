@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://ddah63o0x561o"]
 
-[ext_resource type="Texture2D" uid="uid://b38quwsr7tqfw" path="res://Assets/UI/bar-of-fun-border.png" id="1_yhrv5"]
-[ext_resource type="Script" uid="uid://clhxwi32mpyi8" path="res://Scripts/Station/Shipyard.gd" id="2_v1fnd"]
-[ext_resource type="PackedScene" uid="uid://rjiggh08wu42" path="res://Objects/Ships/Starbird Classic.tscn" id="3_rra3u"]
+[ext_resource type="Texture2D" uid="uid://b38quwsr7tqfw" path="res://Assets/UI/bar-of-fun-border.png" id="1_k114w"]
+[ext_resource type="Script" uid="uid://c40cbr20qv4qr" path="res://Scripts/Station/ShipyardGUI.gd" id="2_k114w"]
 
-[node name="Shipyard" type="NinePatchRect" unique_id=1559954364]
+[node name="ShipyardGUI" type="NinePatchRect" unique_id=1559954364]
 custom_minimum_size = Vector2(500, 500)
 anchors_preset = 8
 anchor_left = 0.5
@@ -17,13 +16,12 @@ offset_right = 400.0
 offset_bottom = 296.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_yhrv5")
+texture = ExtResource("1_k114w")
 patch_margin_left = 40
 patch_margin_top = 40
 patch_margin_right = 40
 patch_margin_bottom = 40
-script = ExtResource("2_v1fnd")
-ships_for_sale = Array[Resource]([ExtResource("3_rra3u")])
+script = ExtResource("2_k114w")
 
 [node name="ItemList" type="ItemList" parent="." unique_id=849642963]
 layout_mode = 1

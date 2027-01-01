@@ -27,7 +27,7 @@ func handle_mouse_control():
 		# toggle mouse control
 		if (Input.is_action_just_pressed("Mouse Lock Toggle")):
 			mouse_control_toggle = !mouse_control_toggle
-			#print(mouse_control_toggle)
+			print(mouse_control_toggle)
 	
 		if (mouse_control_toggle):
 			Input.set_mouse_mode(Input.MOUSE_MODE_CONFINED_HIDDEN)
@@ -41,14 +41,12 @@ func handle_mouse_control():
 
 func _input(event):
 	
-	
 	# reset values (needed for mouse_control_toggle switch off)
-	mouse_input = Vector2.ZERO
+	#mouse_input = Vector2.ZERO
 	
 	# added condition for mouse control toggle
 	handle_mouse_control()
 	if event is InputEventMouseMotion && mouse_control_toggle && is_controllable:
-		
 		var viewport_transform: Transform2D = get_tree().root.get_final_transform()
 		# get relative mouse input
 		mouse_input = get_local_mouse_position()
@@ -69,7 +67,10 @@ func _input(event):
 		mouse_pointer.set_position(mouse_joystick_position)
 		
 	# controller support too
-	elif (event != null && is_controllable):
+	#added conditions to ensure this condition isn't entered by any other input 
+	#e.g. thrust input
+	# as that would reset mouse_input
+	elif (event != null && is_controllable && (Input.is_action_pressed("Pitch Up") || Input.is_action_pressed("Pitch Down") || Input.is_action_pressed("Roll Left") || Input.is_action_pressed("Roll Right"))):
 		var mouse_joystick_position = Vector2.ZERO
 		if (Input.is_action_pressed("Pitch Up")):
 			mouse_joystick_position.y = Input.get_action_strength("Pitch Up")
@@ -83,11 +84,11 @@ func _input(event):
 		if (Input.is_action_pressed("Roll Right")):
 			mouse_joystick_position.x  = Input.get_action_strength("Roll Right")
 		
-		mouse_input = mouse_joystick_position		
-		mouse_joystick_position = mouse_joystick_position * MOUSE_DIST		
+		mouse_input = mouse_joystick_position	
+		mouse_joystick_position = mouse_joystick_position * MOUSE_DIST
 		mouse_pointer.set_position(mouse_joystick_position)
 		
-		#print("controller position: " + str(mouse_joystick_position.x) + ", " + str(mouse_joystick_position.y))
-		#print("controller input: " + str(mouse_input.x) + ", " + str(mouse_input.y))	
+	#print("controller position: " + str(mouse_joystick_position.x) + ", " + str(mouse_joystick_position.y))
+	#print("controller input: " + str(mouse_input.x) + ", " + str(mouse_input.y))	
 
 		
